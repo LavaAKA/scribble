@@ -1,0 +1,35 @@
+---
+# Scribble sample config
+name: "Scribble"
+version: 1.2
+debug: false
+port: 8080
+owner: ~
+
+defaults: &defaults
+  theme: dark
+  font_size: 14
+  autosave: yes
+
+editor:
+  <<: *defaults
+  tab_width: 4
+  languages: [rust, python, yaml]
+  window: { width: 900, height: 650 }
+
+recent_files:
+  - notes.txt
+  - 'todo list.md'
+  - "C:\\Users\\Alex\\draft.txt"
+
+description: |
+  This block keeps its line breaks.
+  key: value-looking lines in here are just text.
+  # and so are comments
+
+summary: >
+  This block folds
+  into one line.
+
+url: http://example.com/page#anchor # a real comment
+...

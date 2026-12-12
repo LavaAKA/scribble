@@ -1,0 +1,16 @@
+{
+  "name": "scribble",
+  "version": "1.2.0",
+  "private": false,
+  "port": 8080,
+  "ratio": 0.75,
+  "tags": ["editor", "rust", "tiny"],
+  "author": { "name": "Alex", "email": null },
+  "features": [
+    { "id": 1, "title": "Autocomplete", "enabled": true },
+    { "id": 2, "title": "Live formatting", "enabled": true },
+    { "id": 3, "title": "Plugins", "enabled": false }
+  ],
+  "quote": "She said \"hello\" and left.",
+  "empty": {}
+}

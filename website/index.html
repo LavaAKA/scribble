@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scribble, a panda-themed text editor for Windows</title>
+  <meta name="description" content="Scribble is a text editor for Windows 10 and 11, written in Rust.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="bamboo" viewBox="0 0 140 420" aria-hidden="true"><g stroke="#8ec45a" fill="none" opacity=".16"><path d="M106.0 418.0L105.1 366.3" stroke-width="9"/><path d="M98.4 364.3h13.5" stroke-width="2"/><path d="M105.1 362.3L104.3 310.6" stroke-width="9"/><path d="M97.5 308.6h13.5" stroke-width="2"/><path d="M104.3 306.6L103.4 254.9" stroke-width="9"/><path d="M96.7 252.9h13.5" stroke-width="2"/><path d="M103.4 250.9L102.6 199.1" stroke-width="9"/><path d="M95.8 197.1h13.5" stroke-width="2"/><path d="M102.6 195.1L101.7 143.4" stroke-width="9"/><path d="M95.0 141.4h13.5" stroke-width="2"/><path d="M101.7 139.4L100.9 87.7" stroke-width="9"/><path d="M94.1 85.7h13.5" stroke-width="2"/><path d="M100.9 83.7L100.0 32.0" stroke-width="9"/><path d="M93.2 30.0h13.5" stroke-width="2"/><path d="M78.0 418.0L78.8 370.0" stroke-width="7"/><path d="M73.5 368.0h10.5" stroke-width="2"/><path d="M78.8 366.0L79.6 318.0" stroke-width="7"/><path d="M74.3 316.0h10.5" stroke-width="2"/><path d="M79.6 314.0L80.4 266.0" stroke-width="7"/><path d="M75.2 264.0h10.5" stroke-width="2"/><path d="M80.4 262.0L81.2 214.0" stroke-width="7"/><path d="M76.0 212.0h10.5" stroke-width="2"/><path d="M81.2 210.0L82.0 162.0" stroke-width="7"/><path d="M76.8 160.0h10.5" stroke-width="2"/><path d="M124.0 418.0L124.7 363.7" stroke-width="6"/><path d="M120.2 361.7h9.0" stroke-width="2"/><path d="M124.7 359.7L125.3 305.3" stroke-width="6"/><path d="M120.8 303.3h9.0" stroke-width="2"/><path d="M125.3 301.3L126.0 247.0" stroke-width="6"/><path d="M121.5 245.0h9.0" stroke-width="2"/></g><g fill="#8ec45a" opacity=".2"><path d="M104.3 308.6L91.2 297.5L74.3 294.6L87.4 305.6Z"/><path d="M104.3 308.6L90.7 308.9L80.3 317.6L93.9 317.3Z"/><path d="M102.6 197.1L89.5 186.1L72.6 183.1L85.7 194.2Z"/><path d="M102.6 197.1L89.0 197.4L78.6 206.1L92.2 205.9Z"/><path d="M100.9 85.7L87.8 74.6L70.9 71.7L84.0 82.8Z"/><path d="M100.9 85.7L87.3 86.0L76.9 94.7L90.4 94.4Z"/><path d="M100.0 30.0L86.9 18.9L70.0 16.0L83.1 27.1Z"/><path d="M100.0 30.0L86.4 30.3L76.0 39.0L89.6 38.7Z"/><path d="M79.6 316.0L66.5 304.9L49.6 302.0L62.7 313.1Z"/><path d="M79.6 316.0L66.0 316.3L55.6 325.0L69.2 324.7Z"/><path d="M81.2 212.0L68.1 200.9L51.2 198.0L64.3 209.1Z"/><path d="M81.2 212.0L67.6 212.3L57.2 221.0L70.8 220.7Z"/><path d="M82.0 160.0L68.9 148.9L52.0 146.0L65.1 157.1Z"/><path d="M82.0 160.0L68.4 160.3L58.0 169.0L71.6 168.7Z"/><path d="M125.3 303.3L112.2 292.3L95.3 289.3L108.4 300.4Z"/><path d="M125.3 303.3L111.8 303.6L101.3 312.3L114.9 312.0Z"/><path d="M126.0 245.0L112.9 233.9L96.0 231.0L109.1 242.1Z"/><path d="M126.0 245.0L112.4 245.3L102.0 254.0L115.6 253.7Z"/></g></svg>
+  <header class="wrap">
+    <span class="brand"><svg viewBox="-1 -1 2 2" aria-hidden="true"><ellipse cx="-0.62" cy="-0.57" rx="0.33" ry="0.33" fill="#706c70"/><ellipse cx="0.62" cy="-0.57" rx="0.33" ry="0.33" fill="#706c70"/><ellipse cx="-0.62" cy="-0.57" rx="0.3" ry="0.3" fill="#222124"/><ellipse cx="0.62" cy="-0.57" rx="0.3" ry="0.3" fill="#222124"/><ellipse cx="0" cy="0.1" rx="0.93" ry="0.82" fill="#706c70"/><ellipse cx="0" cy="0.1" rx="0.9" ry="0.79" fill="#faf7f0"/><ellipse cx="-0.39" cy="0.03" rx="0.2" ry="0.29" transform="rotate(37.24 -0.39 0.03)" fill="#222124"/><ellipse cx="0.39" cy="0.03" rx="0.2" ry="0.29" transform="rotate(-37.24 0.39 0.03)" fill="#222124"/><ellipse cx="-0.34" cy="-0.03" rx="0.085" ry="0.085" fill="#faf7f0"/><ellipse cx="0.34" cy="-0.03" rx="0.085" ry="0.085" fill="#faf7f0"/><ellipse cx="-0.33" cy="-0.02" rx="0.064" ry="0.064" fill="#222124"/><ellipse cx="0.33" cy="-0.02" rx="0.064" ry="0.064" fill="#222124"/><ellipse cx="-0.355" cy="-0.045" rx="0.024" ry="0.024" fill="#faf7f0"/><ellipse cx="0.305" cy="-0.045" rx="0.024" ry="0.024" fill="#faf7f0"/><ellipse cx="-0.6" cy="0.4" rx="0.12" ry="0.07" fill="#f0b4b0"/><ellipse cx="0.6" cy="0.4" rx="0.12" ry="0.07" fill="#f0b4b0"/><ellipse cx="0" cy="0.33" rx="0.14" ry="0.09" fill="#222124"/><ellipse cx="0" cy="0.45" rx="0.022" ry="0.07" fill="#222124"/><ellipse cx="-0.08" cy="0.535" rx="0.1" ry="0.024" transform="rotate(-25.78 -0.08 0.535)" fill="#222124"/><ellipse cx="0.08" cy="0.535" rx="0.1" ry="0.024" transform="rotate(25.78 0.08 0.535)" fill="#222124"/></svg> Scribble</span>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#requirements">Requirements</a><a href="#download">Download</a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="download">
+      <div>
+        <h1>A Windows text editor for notes, Markdown and code</h1>
+        <p class="lead">Scribble styles your Markdown as you type, checks your spelling and finishes your words. It's written in Rust and wears panda colors.</p>
+        <a class="button" href="https://github.com/LavaAKA/scribble/releases/latest/download/ScribbleSetup.exe">Download for Windows</a>
+        <p class="small">Version 0.1.0 &middot; about 10 MB &middot; Windows 10/11, 64-bit</p>
+      </div>
+    <figure>
+      <div class="window" role="img" aria-label="Illustration of the Scribble window: a folder sidebar, tabs, a spelling squiggle and a dim word suggestion">
+        <div class="tabs"><span class="on">notes.md</span><span>main.rs</span><span>todo.txt</span></div>
+        <div class="body">
+          <div class="tree">bamboo/<br><span class="on">&nbsp;notes.md</span><br>&nbsp;main.rs<br>&nbsp;todo.txt</div>
+          <div class="code">
+            <p class="head"><span class="mark">#</span> Panda plans</p>
+            <p><span class="mark">-</span> Eat <span class="mark">**</span><b>more bamboo</b><span class="mark">**</span></p>
+            <p><span class="mark">-</span> Nap <span class="mark">_</span><i>professionally</i><span class="mark">_</span></p>
+            <p><span class="mark">-</span> Fix that <span class="typo">speling</span></p>
+            <p>Remember to water the bam<span class="caret"></span><span class="ghost">boo</span></p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="small">Illustration, not a screenshot</figcaption>
+    </figure>
+    </section>
+
+    <section id="features" aria-label="Features">
+      <div class="group">
+        <h2>Writing</h2>
+        <dl>
+          <div><dt>Live formatting</dt><dd>Markdown-style bold, italic, headings, lists and quotes, plus text color and size, styled as you type. The file stays plain text.</dd></div>
+          <div><dt>Spell check</dt><dd>Uses the Windows spell checker. Hover a squiggled word for suggestions.</dd></div>
+          <div><dt>Word completion</dt><dd>Finishes words and guesses the next one in dim text. <kbd>Tab</kbd> accepts.</dd></div>
+        </dl>
+      </div>
+      <div class="group">
+        <h2>Files and search</h2>
+        <dl>
+          <div><dt>Tabs and split view</dt><dd>Keep a pile of files open, reopen the one you just closed, and split the view with <kbd>Ctrl+Alt+S</kbd>.</dd></div>
+          <div><dt>File tree</dt><dd>Open a folder and rename, delete (to the Recycle Bin) or bulk rename right from the sidebar.</dd></div>
+          <div><dt>Quick Open and Find in Folder</dt><dd><kbd>Ctrl+P</kbd> jumps to a file. <kbd>Ctrl+Shift+F</kbd> searches the whole folder.</dd></div>
+          <div><dt>Find and replace</dt><dd>Plain text or regex, with case and whole-word matching.</dd></div>
+        </dl>
+      </div>
+      <div class="group">
+        <h2>Code and commands</h2>
+        <dl>
+          <div><dt>Syntax highlighting</dt><dd>Rust, Python, JavaScript and TypeScript, C and C++, HTML, CSS, JSON, YAML, SQL, PowerShell and more.</dd></div>
+          <div><dt>Command palette</dt><dd><kbd>Ctrl+Shift+P</kbd> finds any command. Keyboard shortcuts are yours to change.</dd></div>
+        </dl>
+      </div>
+      <div class="group">
+        <h2>Comfort and setup</h2>
+        <dl>
+          <div><dt>Themes and accents</dt><dd>Panda, Bamboo Forest, Sakura, Ocean, Slate, Dracula, Solarized Dark, Sunburnt Crab, Dark, Light or System, with your own accent color.</dd></div>
+          <div><dt>Crash recovery</dt><dd>Unsaved work is backed up as you go and brought back next time, without overwriting your files.</dd></div>
+          <div><dt>Setup wizard</dt><dd>Installs just for you (no admin needed) or for everyone, with an optional "Open with Scribble" right-click entry.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="requirements" class="group">
+      <h2>System requirements</h2>
+      <p>Windows 10 or Windows 11, 64-bit</p>
+    </section>
+  </main>
+
+  <footer class="wrap small">
+    <p>Icons: <a href="https://www.flaticon.com/uicons">UIcons by Flaticon</a></p>
+  </footer>
+</body>
+</html>
